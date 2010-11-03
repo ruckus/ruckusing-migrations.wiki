@@ -12,7 +12,7 @@
 * All commands in the framework are prefixed with `php main.php` followed by the exact task name and then followed by any additional arguments. This assumes that the `php` binary is in your `$PATH`.
     * Examples:
 
-```bash
+```
      php main.php db:setup
 
      php main.php db:version
@@ -23,12 +23,12 @@
 
 * Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
 
-```bash
+```
     php main.php db:setup 
   ```
 
 * Create your first migration. Issue the command:
-```bash
+```
     php generate.php create_users_table
    ```
 
@@ -44,8 +44,7 @@ The class has two methods, `up()` and `down()`. The `up()` method is where you p
 In a perfect world you would be able to seamlessly issue up and down migration calls and your RDBMS would be in perfect sync. That is, you dont want to create a table in a given `up()` method but then not drop it because if you were to do a full up/down cycle then your RDBMS would not allow you to create the same table twice.
 
 * Execute the migrations:
-```bash
-
+```
     php main.php db:migrate
    ```
 
