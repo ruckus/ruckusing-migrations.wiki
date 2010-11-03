@@ -145,7 +145,7 @@ The framework will automatically make available an object representing the RDBMS
 For example: 
 ```php
     $result = $this->adapter-> ... 
-``
+```
 
 ## Running your tasks
 If you named your task according to the above conventions and wrote your task to implement the `iTask` interface and placed the task file in `lib/tasks` then your task will automatically be made available and thereby executable via the `main.php` wrapper.
