@@ -13,7 +13,6 @@
     * Examples:
 
 ```bash
-
      php main.php db:setup
 
      php main.php db:version
