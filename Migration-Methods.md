@@ -74,9 +74,9 @@ This method is probably the most complex of all methods, but also one of the mos
 
 Supported option key/value pairs are:
 
-'id' : Boolean - whether or not the framework should automatically generate a primary key (e.g. for a MySQL DB this would be a 'PRIMARY KEY AUTO_INCREMENT'). If false is used to prevent the generation of a primary key then you *must* provide your own primary key in an +add_column+ definition and via its 'primary_key' option - otherwise an exception will be thrown.
+`id` : Boolean - whether or not the framework should automatically generate a primary key. For MySQL the column will be called `id` and be of type integer with auto-incrementing.
 
-'options' : A string representing finalization parameters that will be passed verbatim to the tail of the create table command. Often this is used to specify the storage engine for MySQL, e.g. 'options' => 'Engine=InnoDB'
+`options` : A string representing finalization parameters that will be passed verbatim to the tail of the create table command. Often this is used to specify the storage engine for MySQL, e.g. 'options' => 'Engine=InnoDB'
  
 **Assumptions**
 Ultimately this method delegates to the appropriate RDMBS adapter and the MySQL adapter makes some important assumptions about the structure of the table.
