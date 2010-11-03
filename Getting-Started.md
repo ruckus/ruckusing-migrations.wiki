@@ -13,7 +13,9 @@
     * Examples:
 ```bash
     php main.php db:setup
+
     php main.php db:version
+
     php main.php db:migrate
    ```
 
@@ -22,7 +24,7 @@
 
 ```bash
     php main.php db:setup 
-   ```
+  ```
 
 * Create your first migration. Issue the command:
 ```bash
@@ -42,8 +44,9 @@ In a perfect world you would be able to seamlessly issue up and down migration c
 
 * Execute the migrations:
 ```bash
+
     php main.php db:migrate
-    ```
+   ```
 
 This command will execute all migrations available, report the output and update your schema info table to the appropriate version.
 
