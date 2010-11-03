@@ -12,13 +12,14 @@
 * All commands in the framework are prefixed with `php main.php` followed by the exact task name and then followed by any additional arguments. This assumes that the `php` binary is in your `$PATH`.
     * Examples:
 
-```
+```bash
+
      php main.php db:setup
 
      php main.php db:version
 
      php main.php db:migrate
-  ```
+   ```
 
 
 * Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
