@@ -33,7 +33,8 @@ Contents of `db/migrate/20100909133617_CreateUsersTable.php`:
 
       public function up() {
         $t = $this->create_table("users", array("id" => false));
-        $t->column("user_id", "integer", array("primary_key" => true, "auto_increment" => true, "unsigned" = true, "null" => false);
+        $t->column("user_id", "integer", array("primary_key" => true, "auto_increment" => true, 
+                                                                              "unsigned" = true, "null" => false);
         $t->column("first_name", "string");
         $t->column("last_name", "string");
         $t->column("email", "string", array('limit' => 128));
