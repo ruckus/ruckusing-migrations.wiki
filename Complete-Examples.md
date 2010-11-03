@@ -134,7 +134,7 @@ Finally, lets execute the above migrations:
     ========= AddDeletedAtColumnToPostsTable ======== (0.00)
 
 
-    Finished: 2007-09-03 9:26pm PDT
+    Finished: 2010-09-03 9:26pm PDT
 
 ```
 
