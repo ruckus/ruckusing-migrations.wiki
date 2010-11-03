@@ -24,13 +24,13 @@
 * Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
 
 ```
-    php main.php db:setup 
-  ```
+php main.php db:setup 
+```
 
 * Create your first migration. Issue the command:
 ```
-    php generate.php create_users_table
-   ```
+php generate.php create_users_table
+```
 
 
 The second argument is user-specific and is an underscored delimited list of words which describe your migration in human parseable terms. Examples might be `add_index_to_cities_table` or `create_orders_table` or `rename_expertise_column_in_users`, etc. The framework does not care what the file is called, it is just for your sanity. 
@@ -44,11 +44,9 @@ The class has two methods, `up()` and `down()`. The `up()` method is where you p
 In a perfect world you would be able to seamlessly issue up and down migration calls and your RDBMS would be in perfect sync. That is, you dont want to create a table in a given `up()` method but then not drop it because if you were to do a full up/down cycle then your RDBMS would not allow you to create the same table twice.
 
 * Execute the migrations:
+```php main.php db:migrate
 ```
-    php main.php db:migrate
-   ```
 
 This command will execute all migrations available, report the output and update your schema info table to the appropriate version.
-
 
 For a complete example of the migration systems in action, see [CompleteExamples]
