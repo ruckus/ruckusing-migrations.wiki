@@ -21,5 +21,6 @@ The idea of the framework was borrowed from the migration system built into Ruby
 
 # Limitations
 
-*PHP5 is a hard requirement. The framework employes extensive use of object-oriented features of PHP5. There are no plans to make the framework backwards compatible.
+* PHP5 is a hard requirement. The framework employes extensive use of object-oriented features of PHP5. There are no plans to make the framework backwards compatible.
+
 * As of August 2007, only the MySQL RDBMS is supported. 
