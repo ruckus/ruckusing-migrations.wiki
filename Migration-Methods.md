@@ -124,7 +124,7 @@ By default, the table type will be what your database defaults too. To specify a
 
 The primary key column will be created with attributes of `int(11) unsigned auto_increment`.
 
-*Example C:** To specify your own primary key called 'guid':
+**Example C:** To specify your own primary key called 'guid':
 
 ```php
     $t = $this->create_table('users', array('id' => false, 'options' => 'Engine=InnoDB'));
