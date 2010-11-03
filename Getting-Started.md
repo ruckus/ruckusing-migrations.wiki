@@ -27,7 +27,10 @@
     php main.php db:setup 
 ```
 
-* Create your first migration. Issue the command:
+## Create your first migration
+
+Issue the command:
+
 ```bash
     php generate.php create_users_table
 ```
@@ -43,7 +46,8 @@ The class has two methods, `up()` and `down()`. The `up()` method is where you p
 
 In a perfect world you would be able to seamlessly issue up and down migration calls and your RDBMS would be in perfect sync. That is, you dont want to create a table in a given `up()` method but then not drop it because if you were to do a full up/down cycle then your RDBMS would not allow you to create the same table twice.
 
-* Execute the migrations:
+## Execute your migrations
+
 ```bash
     php main.php db:migrate
 ```
