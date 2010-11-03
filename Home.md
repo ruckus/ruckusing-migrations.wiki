@@ -4,10 +4,6 @@ Ruckusing is a framework written in PHP5 for generating and managing a set of "d
 
 The idea of the framework was borrowed from the migration system built into Ruby on Rails. Any one who is familiar with Migrations in RoR will be immediately at home.
 
-## Big Picture Overview
-
-See BigPictureOverview.
-
 ## Features
 
 
@@ -23,7 +19,7 @@ See BigPictureOverview.
 
 * Out-of-the-box support for basic tasks like initializing the DB schema info table (db:setup), asking for the current version (db:version) and dumping the current schema (db:schema).
 
-# Limitations =
+# Limitations
 
 *PHP5 is a hard requirement. The framework employes extensive use of object-oriented features of PHP5. There are no plans to make the framework backwards compatible.
 * As of August 2007, only the MySQL RDBMS is supported. 
