@@ -32,7 +32,8 @@ Contents of `db/migrate/20100909133617_CreateUsersTable.php`:
     class CreateUsersTable extends Ruckusing_BaseMigration {
 
       public function up() {
-        $t = $this->create_table("users");
+        $t = $this->create_table("users", array("id" => false));
+        $t->column("user_id", "integer", array("primary_key" => true, "auto_increment" => true, "unsigned" = true, "null" => false);
         $t->column("first_name", "string");
         $t->column("last_name", "string");
         $t->column("email", "string", array('limit' => 128));
@@ -58,10 +59,11 @@ The contents of `db/migrate/20100909133814_CreatePostsTable.php` might be:
     class CreatePostsTable extends Ruckusing_BaseMigration {
 
       public function up() {
-        $t = $this->create_table("posts");
+        $t = $this->create_table("posts", array("id" => false));
+        $t->column("post_id", "integer", array("null" => false, "primary_key" => true));
         $t->column("subject", "string");
         $t->column("body", "string");
-        $t->column("created_at", "datetime", array('null' => false));
+        $t->column("created_at", "datetime", array('null' => false, "primary_key" => true));
         $t->column("author_id", "integer");
         $t->finish();
 		
