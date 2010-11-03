@@ -52,7 +52,9 @@ Contents of `db/migrate/20100909133617_CreateUsersTable.php`:
 ```
 
 
-The contents of `db/migrate/20100909133814_CreatePostsTable.php` might be:
+The contents of `db/migrate/20100909133814_CreatePostsTable.php` might be the following.
+
+Note: We're going to create a two-column primary key.
 
 ```php
     <?php
