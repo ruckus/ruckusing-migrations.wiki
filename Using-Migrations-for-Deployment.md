@@ -17,7 +17,7 @@ The `ENV` command line parameter can be used to specify a different database to 
 
 For example, to run against the `production` database (as specified in `config/database.inc.php`):
 
-```base
+```bash
    php main.php db:migrate ENV=production
 ```
 
