@@ -99,7 +99,7 @@ The steps for creating a new table are:
 ```php
     $users->column("first_name", "string");
     $users->column("last_name", "string");
-
+```
 
 * Call `finish()` to actually create the table with the definition and its columns:
 ```php
@@ -226,9 +226,11 @@ Indexes can be created and removed using the framework methods.
 
   `column`: The column to create the index on. If this is a string, then it is presumed to be the name of the column, and the index will be a single-column index. If it is an array, then it is presumed to be a list of columns name and the index will then be a multi-column index, on the columns specified.
 
-  `options`: (Optional) An associative array of options to control the index generation:
-    * key: `unique`, values: `true` or `false`. Whether or not create a unique index for this column. Defaults to `false`.
-    * key: `name`, values: user defined. The name of the index. If not specified, a default name will be generated based on the table and column name.
+  `options`: (Optional) An associative array of options to control the index generation. Keys / Value pairs:
+
+   `unique`: values: `true` or `false`. Whether or not create a unique index for this column. Defaults to `false`.
+   
+   `name` : values: user defined. The name of the index. If not specified, a default name will be generated based on the table and column name.
 
 **Known Issues / Workarounds**: MySQL is currently limited to 64 characters for identifier names. When _add_index_ is used *without* specifying the name of the index, Ruckusing will generate a suitable name based on the table name and the column(s) being index. For example, if there is a _users_ table and an index is being generated on the _username_ column then the generated index name would be: _idx_users_username_ . If one is attempting to add a multi-column index then its very possible that the generated name would be longer than MySQL's limit of 64 characters. In such situations Ruckusing will raise an error suggesting you use a custom index name via the _name_ option parameter. See *Example C*.
 
@@ -264,8 +266,8 @@ Easy enough. If the index was created using the sibling to this method (`add_ind
 
   `column_name`: The name of the column from which to remove the index from. 
 
-  `options`: (Optional) An associative array of options to control the index removal process:
-    * key: `name`, values: user defined. The name of the index to remove. If not specified, a default name will be generated based on the table and column name. If during the index creation process (using the `add_index` method) and a `name` is specified then you will need to do the same here and specify the same name. Otherwise, the default name that is generated will likely not match with the actual name of the index.
+  `options`: (Optional) An associative array of options to control the index removal process. Key / Value pairs:
+  `name` : values: user defined. The name of the index to remove. If not specified, a default name will be generated based on the table and column name. If during the index creation process (using the `add_index` method) and a `name` is specified then you will need to do the same here and specify the same name. Otherwise, the default name that is generated will likely not match with the actual name of the index.
 
 **Example A:** Remove the (single-column) index from the `users` table on the `email` column.
 ```php
@@ -326,4 +328,4 @@ Both of these methods return an associative array with each element of the array
         printf("(%s) %s %s\n", $row['email'], $row['first_name'], $row['last_name']);
       }
     }
-````
+```
