@@ -18,18 +18,18 @@
      php main.php db:version
 
      php main.php db:migrate
-   ```
+```
 
 
 * Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
 
-```
-php main.php db:setup 
+```bash
+    php main.php db:setup 
 ```
 
 * Create your first migration. Issue the command:
-```
-php generate.php create_users_table
+```bash
+    php generate.php create_users_table
 ```
 
 
@@ -44,7 +44,8 @@ The class has two methods, `up()` and `down()`. The `up()` method is where you p
 In a perfect world you would be able to seamlessly issue up and down migration calls and your RDBMS would be in perfect sync. That is, you dont want to create a table in a given `up()` method but then not drop it because if you were to do a full up/down cycle then your RDBMS would not allow you to create the same table twice.
 
 * Execute the migrations:
-```php main.php db:migrate
+```bash
+    php main.php db:migrate
 ```
 
 This command will execute all migrations available, report the output and update your schema info table to the appropriate version.
