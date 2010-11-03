@@ -2,7 +2,7 @@
 
 ## Introduction
 
-All migrations inherent from the `BaseMigration` class, so they must be prefixed with `$this` (e.g. `$this->add_column()`. 
+All migrations inherent from the `Ruckusing_BaseMigration` class, so they must be prefixed with `$this` (e.g. `$this->add_column()`. 
 
 The available methods are (brief list below, with detailed usageg further down): 
   
@@ -21,55 +21,55 @@ The available methods are (brief list below, with detailed usageg further down):
 * `rename_column`
 * `change_column`
   
-== Index-level operations ==
-  * add_index
-  * remove_index
+## Index-level operations
+* `add_index`
+* `remove_index`
 
-== Query execution ==
-  * execute
-  * select_one
-  * select_all
+## Query execution
+* `execute`
+* `select_one`
+* `select_all`
 
 
-= Database-level Operations =
+## Database-level Operations
 There are two database-level operations, `create_database` and `drop_database`. Migrations that manipulate databases on this high of a level are used rarely.
 
-== Creating a new Database ==
+## Creating a new Database
 
 This command is slightly useless since normally you would be running your migrations against an existing database (created and setup with whatever your traditional RDMBS creation methods are). However, if you wanted to create another database from a migration, this method is available:
 
-*Method Call:* `create_database`
+**Method Call**: `create_database`
 
-*Parameters*
-_name_ : Name of the new database
+**Parameters**
+`name` : Name of the new database
 
 Example:
-{{{
-$this->create_database("my_project");
-}}}
+```php
+    $this->create_database("my_project");
+```
 
-== Removing a database ==
+## Removing a database
 To completely remove a database and all of its tables (and data!).
 
-*Method Call:* `drop_database`
+**Method Call:** `drop_database`
 
 
-*Parameters*
-_name_ : Name of the existing database
+**Parameters**
+`name` : Name of the existing database
 
 Example:
-{{{
-$this->drop_database("my_project");
-}}}
+```php
+    $this->drop_database("my_project");
+```
 
 This method is probably the most complex of all methods, but also one of the most widely used.
 
-*Method Call:* `create_table`
+**Method Call:** `create_table`
 
-*Parameters*
-  _name_ : Name of the new table
+**Parameters**
+  `name` : Name of the new table
  
- _options_ : (Optional) An associative array of options for creating the new table.
+ `options` : (Optional) An associative array of options for creating the new table.
 
 Supported option key/value pairs are:
 
@@ -77,41 +77,43 @@ Supported option key/value pairs are:
 
 'options' : A string representing finalization parameters that will be passed verbatim to the tail of the create table command. Often this is used to specify the storage engine for MySQL, e.g. 'options' => 'Engine=InnoDB'
  
-*Assumptions* 
+**Assumptions**
 Ultimately this method delegates to the appropriate RDMBS adapter and the MySQL adapter makes some important assumptions about the structure of the table.
 
-= Table-level operations =
+## Table-level operations
 The database migration framework offers a rich facility for creating, removing and renaming tables.
 
-== Creating tables ==
+## Creating tables
 
 A call to `$this->create_table(...)` actually returns a `TableDefinition` object. This method of the framework is one of the very few which actually returns a result that you must interact with (as and end user). 
 
 The steps for creating a new table are:
-  # Create the table with a name and any optional options and store the return value for later use:
-{{{
-$users = $this->create_table("users");
-}}}
+* Create the table with a name and any optional options and store the return value for later use:
 
-  # Add columns to the table definition:
-{{{
-$users->column("first_name", "string");
-$users->column("last_name", "string");
-}}}
-  # Call `finish()` to actually create the table with the definition and its columns:
-{{{
-$users->finish();
-}}}
+```php
+    $users = $this->create_table("users");
+```
 
-By default, the table type will be MyISAM. To specify a different table type (e.g. InnoDB), pass a key of `options` into the `$options` array, e.g.
+* Add columns to the table definition:
+```php
+    $users->column("first_name", "string");
+    $users->column("last_name", "string");
 
-*Example A:* Create a new InnoDB table called `users`.
 
-{{{
-$this->create_table('users', array('options' => 'Engine=InnoDB'));
-}}}
+* Call `finish()` to actually create the table with the definition and its columns:
+```php
+    $users->finish();
+```
+
+By default, the table type will be what your database defaults too. To specify a different table type (e.g. InnoDB), pass a key of `options` into the `$options` array, e.g.
+
+**Example A:** Create a new InnoDB table called `users`.
+
+```php
+    $this->create_table('users', array('options' => 'Engine=InnoDB'));
+```
  
-  # This command also assumes that you want an `id` column. This column does *not* need to be specified, it will be auto-generated, unless explicitly told not to via the `id` key in `$options` array.
+* This command also assumes that you want an `id` column. This column does **not** need to be specified, it will be auto-generated, unless explicitly told not to via the `id` key in `$options` array.
 
 *Example B:* Create a new table called `users` but do not automatically make a primary key.
 
