@@ -101,6 +101,31 @@ Which would generate output similar to:
     ...snip...
 ```
 
+## Task: getting the current state of migrations
+With this taks you'll get an overview of the already executed migrations and which will be executed when running db:migrate
+
+*Task name:* `db:status`
+
+*Usage:*
+```bash
+    php main.php db:status
+```
+
+Which would generate output similar to:
+```
+    ...snip...
+
+    [db:status]: 
+
+            ===================== APPLIED ======================= 
+                Test12 [ 20110615090336 ]
+            
+            ===================== NOT APPLIED ======================= 
+                CreateUsersTable [ 20110615093413 ]
+            
+    ...snip...
+```
+
 ## Task: dumping the current schema
 
 It can be beneficial to get a dump of the DB in raw SQL format which represents the current version. _Note:_ This dump only contains the actual schema (e.g. the DML needed to reconstruct the DB), but not any actual data. In MySQL terms, this task *would not* be the same as running the `mysqldump` command (which by defaults *does* include any data in the tables).
