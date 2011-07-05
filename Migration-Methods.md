@@ -132,11 +132,6 @@ The primary key column will be created with attributes of `int(11) unsigned auto
     $t->finish();
 ```
 
-
-
-## Adding Columns
-Columns are added to a `TableDefinition` object by callings its `column()` method, which has an identical syntax to the framework's `add_column()` method. For the complete documentation on adding new columns, please see AddingColumns.
-
 ### Removing tables
 Tables can be removed by using the `drop_table` method call. As might be expected, removing a table also removes all of its columns and any indexes.
 
