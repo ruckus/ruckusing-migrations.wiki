@@ -80,6 +80,11 @@ Which would generate output like:
     ...snip...
 ```
 
+*Example C:* You can also use relative number of revisions (positive migrate up, negative migrate down). 
+```bash
+    php main.php db:migrate VERSION=-2
+```
+
 
 ## Task: determing the current DB version
 It is always possible to ask the framework (really the DB) what version it is currently at.
