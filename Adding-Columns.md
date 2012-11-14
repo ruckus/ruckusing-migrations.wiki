@@ -18,7 +18,7 @@ The framework can take advantage of this fact to offer generalized types (with s
 
 For MySQL, the supported types are:
 
-[[http://codycaughlan.s3.amazonaws.com/images/ruckusing-sql-types.png]]
+[[http://codycaughlan.s3.amazonaws.com/images/ruckusing-types.png]]
 
 All column types have defaults with support for specifying details. For example, all columns declared as `string` will default to 255 characters.
 
