@@ -24,9 +24,9 @@ The idea of the framework was borrowed from the migration system built into Ruby
 
 # Pages
 
-* [Getting Started](Getting-Started)
-* [Adding Columns](Adding-Columns)
-* [Tasks](Available-Tasks)
-* [Complete Examples Tutorial](Complete-Examples)
-* [Migration Methods](Migration-Methods)
-* [Integrating Migrations with Capistrano for Deployment](Using-Migrations-for-Deployment)
+* [Getting Started](https://github.com/ruckus/ruckusing-migrations/wiki/Getting-Started)
+* [Adding Columns](https://github.com/ruckus/ruckusing-migrations/wiki/Adding-Columns)
+* [Tasks](https://github.com/ruckus/ruckusing-migrations/wiki/Available-Tasks)
+* [Complete Examples Tutorial](https://github.com/ruckus/ruckusing-migrations/wiki/Complete-Examples)
+* [Migration Methods](https://github.com/ruckus/ruckusing-migrations/wiki/Migration-Methods)
+* [Integrating Migrations with Capistrano for Deployment](https://github.com/ruckus/ruckusing-migrations/wiki/Using-Migrations-for-Deployment)
