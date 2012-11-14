@@ -25,7 +25,7 @@ The idea of the framework was borrowed from the migration system built into Ruby
 # Pages
 
 * [Getting Started](https://github.com/ruckus/ruckusing-migrations/wiki/Getting-Started)
-* [Adding Columns](https://github.com/ruckus/ruckusing-migrations/wiki/Adding-Columns)
+* [Specifying Columns & Types](https://github.com/ruckus/ruckusing-migrations/wiki/Adding-Columns)
 * [Tasks](https://github.com/ruckus/ruckusing-migrations/wiki/Available-Tasks)
 * [Complete Examples Tutorial](https://github.com/ruckus/ruckusing-migrations/wiki/Complete-Examples)
 * [Migration Methods](https://github.com/ruckus/ruckusing-migrations/wiki/Migration-Methods)
