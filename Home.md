@@ -6,7 +6,6 @@ The idea of the framework was borrowed from the migration system built into Ruby
 
 ## Features
 
-
 * Portability: the migration files, which describe the tables, columns, indexes, etc to be created are themselves written in pure PHP5 which is then translated to the appropriate SQL at run-time. This allows one to transparently support any RDBMS with a single set of migration files (assuming there is an adapter for it, see below).
 
 * Extensibility: the framework is written with extensibility in mind and it is very modular. Support for new RDMBSs should be as easy as creating the appropriate adapter and implementing a single interface.
@@ -23,4 +22,11 @@ The idea of the framework was borrowed from the migration system built into Ruby
 
 * PHP5 is a hard requirement. The framework employes extensive use of object-oriented features of PHP5. There are no plans to make the framework backwards compatible.
 
-* As of August 2007, only the MySQL RDBMS is supported. 
+# Pages
+
+* [Getting Started](Getting-Started)
+* [Adding Columns](Adding-Columns)
+* [Tasks](Available-Tasks)
+* [Complete Examples Tutorial](Complete-Examples)
+* [Migration Methods](Migration-Methods)
+* [Integrating Migrations with Capistrano for Deployment](Using-Migrations-for-Deployment)
