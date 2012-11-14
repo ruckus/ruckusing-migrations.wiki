@@ -214,7 +214,7 @@ Indexes can be created and removed using the framework methods.
 
 ### Adding a new index
 
-*Method Call:* `add_index`
+**Method Call:** `add_index`
 
 **Arguments:**
   `table`: The name of the table to add the index to.
