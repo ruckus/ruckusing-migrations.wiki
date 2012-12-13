@@ -32,7 +32,7 @@
 Issue the command:
 
 ```bash
-    php main.php create_users_table
+    php main.php db:generate create_users_table
 ```
 
 
