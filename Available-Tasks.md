@@ -8,6 +8,19 @@ One of the cool things about the framework is its support for writing arbitrary 
 
 The framework ships with some convenient tasks out of the box. All tasks are executed by running the `main.php` script followed by specifying the actual task name.
 
+## Task: generating a new migration skeleton file
+
+The start to any project is creating migrations. Use this task to generate a template migration.
+
+*Task name:* `db:generate`
+
+*Usage:*
+```bash
+php main.php db:generate create_users_table
+```
+
+Where you substitute your migration name in `create_users_table` - whatever is appropriate for your needs.
+
 ## Task: initializing the database for migration support
 
 A basic task to initialize your DB for migrations is available. One should always run this task when first starting out.
