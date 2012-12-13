@@ -5,13 +5,13 @@
 Create a few migrations, which create a set of tables and modify some existing data.
 
 ```bash
-    php main.php create_users_table
+    php main.php db:generate create_users_table
 
-    php main.php create_posts_table
+    php main.php db:generate create_posts_table
 
-    php main.php fix_dangling_phones_data_bug
+    php main.php db:generate fix_dangling_phones_data_bug
 
-    php main.php add_deleted_at_column_to_posts_table
+    php main.php db:generate add_deleted_at_column_to_posts_table
 ```
 
 Assuming these were the first migrations in the system, the above commands would create files like:
