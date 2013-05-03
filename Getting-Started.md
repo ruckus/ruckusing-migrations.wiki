@@ -3,6 +3,7 @@
 If you are using Composer, then:
   * Add a dependency to `ruckusing/ruckusing-migrations` to your `composer.json`
   * Run `php composer.phar update`
+
 If you are not using Composer, then:
   * Grab the code from GitHub (git clone or a zip)
   * Verify runtime requirements
