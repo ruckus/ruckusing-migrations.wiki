@@ -1,30 +1,37 @@
 # Getting started in as few steps as possible.
 
-* Grab the code from GitHub (git clone or a zip)
-* Verify runtime requirements
+If you are using Composer, then:
+  * Add a dependency to `ruckusing/ruckusing-migrations` to your `composer.json`
+  * Run `php composer.phar update`
+If you are not using Composer, then:
+  * Grab the code from GitHub (git clone or a zip)
+  * Verify runtime requirements
     * PHP5
     * Optional, but recommended, the [http://phpunit.de/ PHPUnit framework] for running the Unit Tests.
+  * When running the commands below, substitute the location at which you placed the code for `vendor/ruckusing/ruckusing-migrations`
+  * When running the commands below, use `php main.php` in the root of the ruckus code, instead of the `./bin/ruckus.php.bat` command
 
-(All of the following commands assume you have changed your working directory to the root of the framework)
+In the root of your codebase, run:
+```bash
+cp vendor/ruckusing/ruckusing-migrations/config/database.inc.php ruckusing.conf.php
+```
+Edit "ruckusing_base.conf.php" and fill in the development key with your DB credentials (and change         'ruckusing_base' to `dirname(__FILE__) . DIRECTORY_SEPARATOR . 'vendor/ruckusing/ruckusing-migrations'`)
 
-* Modify `config/database.inc.php` and enter the appropriate information for your local database.
-
-* All commands in the framework are prefixed with `php main.php` followed by the exact task name and then followed by any additional arguments. This assumes that the `php` binary is in your `$PATH`.
+* All commands in the framework are prefixed with `./bin/ruckus.php.bat` followed by the exact task name and then followed by any additional arguments.
     * Examples:
 
 ```bash
-     php main.php db:setup
+     ./bin/ruckus.php.bat db:setup
 
-     php main.php db:version
+     ./bin/ruckus.php.bat db:version
 
-     php main.php db:migrate
+     ./bin/ruckus.php.bat db:migrate
 ```
-
 
 * Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
 
 ```bash
-    php main.php db:setup 
+    ./bin/ruckus.php.bat db:setup 
 ```
 
 ## Create your first migration
@@ -32,9 +39,8 @@
 Issue the command:
 
 ```bash
-    php main.php db:generate create_users_table
+    ./bin/ruckus.php.bat db:generate create_users_table
 ```
-
 
 The second argument is user-specific and is an underscored delimited list of words which describe your migration in human parseable terms. Examples might be `add_index_to_cities_table` or `create_orders_table` or `rename_expertise_column_in_users`, etc. The framework does not care what the file is called, it is just for your sanity. 
 
@@ -49,7 +55,7 @@ In a perfect world you would be able to seamlessly issue up and down migration c
 ## Execute your migrations
 
 ```bash
-    php main.php db:migrate
+    ./bin/ruckus.php.bat db:migrate
 ```
 
 This command will execute all migrations available, report the output and update your schema info table to the appropriate version.
