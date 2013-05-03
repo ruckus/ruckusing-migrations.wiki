@@ -20,7 +20,8 @@ Edit `ruckusing_base.conf.php` and:
  * fill in the development key with your DB credentials
  * change `ruckusing_base` to `dirname(__FILE__) . DIRECTORY_SEPARATOR . 'vendor/ruckusing/ruckusing-migrations'` (if not using Composer, put the path to the ruckusing codebase here)
 
-* All commands in the framework are prefixed with `./bin/ruckus.php` followed by the exact task name and then followed by any additional arguments.
+
+All commands in the framework are prefixed with `./bin/ruckus.php` followed by the exact task name and then followed by any additional arguments.
     * Examples:
 
 ```bash
@@ -31,7 +32,7 @@ Edit `ruckusing_base.conf.php` and:
      ./bin/ruckus.php db:migrate
 ```
 
-* Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
+Initialize your database with the `schema_info` table so it can start tracking the current version. This can be done by issuing the following command:
 
 ```bash
     ./bin/ruckus.php db:setup 
