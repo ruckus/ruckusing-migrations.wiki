@@ -95,3 +95,19 @@ This generates the SQL:
     $t->column('guid', 'string', array('primary_key' => true));
     $t->finish();
 ```
+
+## MySQL Extras
+
+MySQL supports adding a column after an existing column so you can place your new column positionally.
+
+Example: lets say you had an `animals` table with two columns `name` and `hair_color` and you wanted to add a NEW column after `name` (normally adding a new column would just append it to the end). Here is how you can do this with MySQL specific DDL:
+
+```php
+$this->add_column('animals', 'favorite_food', 'string', array('after' => 'name'));
+```
+
+In addition MySQL supports `unsigned` integers:
+
+```php
+$this->add_column('animals', 'age', 'integer', array('unsigned' => true));
+```
