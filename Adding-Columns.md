@@ -18,7 +18,85 @@ The framework can take advantage of this fact to offer generalized types (with s
 
 The supported types are:
 
-[[http://codycaughlan.s3.amazonaws.com/images/ruckusing-types.png]]
+## MySQL
+
+Generalized Type | Maps to MySQL Type | Extras
+--- | --- | ---
+string | varchar |
+text | text |
+mediumtext | mediumtext |
+tinyinteger | tinyint |
+smallinteger | smallint |
+mediuminteger | mediumint |
+biginteger | bigint |
+integer | int | 11
+float | float |
+decimal | decimal |
+datetime | datetime |
+time | time |
+date | date |
+binary | blob |
+tinybinary | tinyblob |
+mediumbinary | mediumblob |
+longbinary | longblob |
+enum | enum |
+uuid | char | limit=36
+boolean | tinyint | limit=1
+char | char |
+
+## Postgres
+
+Generalized Type | Maps to Postgres Type | Extras
+--- | --- | ---
+string | varchar | limit=255
+text | text |
+tinytext | text |
+mediumtext | text |
+integer | integer |
+tinyinteger | smallint |
+mediuminteger | integer |
+smallinteger | smallint |
+biginteger | bigint |
+float | float |
+decimal | decimal | scale=10, precision=0
+datetime | timestamp |
+timestamp | timestamp |
+time | time |
+date | date |
+binary | bytea |
+tinybinary | bytea |
+mediumbinary | bytea |
+longbinary | bytea
+boolean | boolean |
+tsvector | tsvector |
+uuid | uuid |
+
+
+## SQLite
+
+Generalized Type | Maps to SQLite Type | Extras
+--- | --- | ---
+string | varchar | limit=255
+text | text |
+tinytext | text |
+mediumtext | text |
+integer | integer |
+tinyinteger | smallint |
+smallinteger | smallint |
+mediuminteger | integer |
+biginteger | bigint |
+float | float |
+decimal | decimal | scale=0, precision=10
+datetime | datetime |
+timestamp | datetime |
+time | time |
+date | date |
+binary | blob |
+tinybinary | blob |
+mediumbinary | blob |
+longbinary | blob |
+boolean | boolean |
+
 
 All column types have defaults with support for specifying details. For example, all columns declared as `string` will default to 255 characters.
 
