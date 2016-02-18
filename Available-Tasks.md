@@ -99,7 +99,7 @@ Which would generate output like:
 ```
 
 
-## Task: determing the current DB version
+## Task: determining the current DB version
 It is always possible to ask the framework (really the DB) what version it is currently at.
 
 *Task name:* `db:version`
