@@ -234,7 +234,7 @@ Indexes can be created and removed using the framework methods.
     $this->add_index("users", "email");
 ```
 
-**Example B:** Create a unqiue index on the `ssn` column in the `users` table.
+**Example B:** Create a unique index on the `ssn` column in the `users` table.
 ```php
     $this->add_index("users", "ssn", array('unique' => true)));
 ```
